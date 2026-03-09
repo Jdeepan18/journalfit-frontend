@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-academic-950: #0f172a;
+  --color-academic-900: #1e293b;
+  --color-academic-800: #334155;
+  --color-academic-700: #475569;
+  --color-academic-100: #f1f5f9;
+  --color-academic-50: #f8fafc;
+
+  --color-accent-primary: #2563eb;
+  --color-accent-soft: #dbeafe;
+
+  --font-serif: "Crimson Pro", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-premium: 12px;
+  --shadow-premium: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --border: #e2e8f0;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--color-academic-50);
+    color: var(--color-academic-950);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-academic-900);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-white border border-slate-200 shadow-sm rounded-xl transition-all duration-300;
+  }
+
+  .premium-card:hover {
+    @apply shadow-md border-blue-100;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none transition-all duration-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 placeholder:text-slate-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg transition-all duration-200 hover:bg-blue-700 hover:shadow-lg hover:translate-y-[-1px] active:translate-y-[0] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .badge-quartile {
+    @apply px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Skeleton Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #f8fafc 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
